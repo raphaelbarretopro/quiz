@@ -69704,6 +69704,862 @@
           "tip": "Segurança e privacidade andam juntas: os logs revelam o padrão do ataque mesmo sem guardar o IP completo de cada visitante."
         }
       ]
+    },
+    {
+      "slug": "aula-160",
+      "lesson_info": {
+        "id": "Aula-160",
+        "title": "AULA 160 - IDENTIDADE E CONTROLE DE ACESSO",
+        "topics": [
+          {
+            "id": "ACID",
+            "name": "AUTENTICAÇÃO E AUTORIZAÇÃO",
+            "desc": "Quem é você, o que pode fazer, menor privilégio, Entra ID e SSO.",
+            "color": "#6366f1",
+            "img_url": "https://source.unsplash.com/1600x900/?login,identity"
+          },
+          {
+            "id": "AGEN",
+            "name": "MFA E SENHAS",
+            "desc": "Força dos métodos de MFA, logins recentes e boas práticas de senha.",
+            "color": "#f59e0b",
+            "img_url": "https://source.unsplash.com/1600x900/?smartphone,authentication"
+          },
+          {
+            "id": "PROT",
+            "name": "PERFIS E BLOQUEIO NO APP",
+            "desc": "RBAC, User(), conferência de perfil no OnVisible e registro de negados.",
+            "color": "#ef4444",
+            "img_url": "https://source.unsplash.com/1600x900/?padlock,app"
+          },
+          {
+            "id": "NORM",
+            "name": "PERMISSÕES E ESCOPO",
+            "desc": "Níveis do SharePoint, papéis do Entra e do Azure e permissão mínima.",
+            "color": "#10b981",
+            "img_url": "https://source.unsplash.com/1600x900/?key,permission"
+          }
+        ],
+        "sokoban": [
+          "R",
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      "questions": [
+        {
+          "type": "multiple",
+          "topics": "ACID",
+          "questions": "[NAME], um usuário entrou com sucesso na conta corporativa, mas ao abrir a tela de aprovações recebeu \"Acesso negado\". Qual etapa barrou esse acesso?",
+          "answers": [
+            "Autorização",
+            "Autenticação",
+            "Criptografia",
+            "Auditoria"
+          ],
+          "correct": "Autorização",
+          "tip": "Ele já provou quem é (autenticação); o que faltou foi permissão para aquela ação, que é a autorização."
+        },
+        {
+          "type": "boolean",
+          "topics": "ACID",
+          "questions": "[NAME], estar autenticado em um sistema garante que o usuário está autorizado a executar qualquer ação nele.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "Autenticação responde \"quem é você?\"; autorização responde \"o que você pode fazer?\". Uma não implica a outra."
+        },
+        {
+          "type": "combo",
+          "topics": "ACID",
+          "questions": "O princípio do [COMBO] determina que cada pessoa receba apenas as permissões que o trabalho exige, pelo tempo necessário.",
+          "options": [
+            "menor privilégio",
+            "acesso total",
+            "privilégio padrão",
+            "acesso herdado"
+          ],
+          "correct": "menor privilégio",
+          "tip": "Menor privilégio reduz o estrago caso a conta seja roubada ou alguém cometa um erro."
+        },
+        {
+          "type": "multi",
+          "topics": "ACID",
+          "questions": "[NAME], quais situações aplicam corretamente o princípio do menor privilégio?",
+          "answers": [
+            "Dar acesso a uma lista específica em vez do site inteiro",
+            "Retirar o acesso quando a pessoa sai da função",
+            "Usar administrador geral em tarefas pequenas por praticidade",
+            "Um administrador entrar com perfil comum quando só precisa lançar um pedido"
+          ],
+          "correct": [
+            "Dar acesso a uma lista específica em vez do site inteiro",
+            "Retirar o acesso quando a pessoa sai da função",
+            "Um administrador entrar com perfil comum quando só precisa lançar um pedido"
+          ],
+          "tip": "Menor alcance, tempo certo e só o necessário. Usar administrador geral para tarefa pequena contraria o princípio."
+        },
+        {
+          "type": "drag",
+          "topics": "ACID",
+          "questions": "Relacione cada conceito à sua descrição:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Autenticação",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Autorização",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Microsoft Entra ID",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "SSO",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Responde: quem é você?"
+            },
+            {
+              "id": "z2",
+              "label": "Responde: o que você pode fazer?"
+            },
+            {
+              "id": "z3",
+              "label": "Diretório de usuários, grupos e aplicativos"
+            },
+            {
+              "id": "z4",
+              "label": "Entrar uma vez e usar vários serviços com a mesma conta"
+            }
+          ],
+          "correct": "drag",
+          "tip": "A autenticação vem primeiro; a autorização acontece depois. O Entra ID é o diretório que viabiliza o SSO."
+        },
+        {
+          "type": "multiple",
+          "topics": "ACID",
+          "questions": "[NAME], ao adotar single sign-on (SSO), qual cuidado se torna ainda mais importante?",
+          "answers": [
+            "Proteger a conta com MFA, pois ela vira uma chave mestra",
+            "Criar uma senha diferente para cada aplicativo integrado",
+            "Desativar o diretório de usuários para evitar conflitos",
+            "Exigir troca de senha a cada novo login"
+          ],
+          "correct": "Proteger a conta com MFA, pois ela vira uma chave mestra",
+          "tip": "Com SSO, uma única conta abre vários serviços. Se ela for comprometida, tudo fica exposto; por isso o MFA é essencial."
+        },
+        {
+          "type": "boolean",
+          "topics": "ACID",
+          "questions": "[NAME], no Microsoft 365, a autenticação é feita com a conta e o MFA no Entra ID, enquanto a autorização é definida por papéis, grupos e permissões.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "O Entra ID confirma a identidade; papéis, grupos e permissões dizem o que essa identidade pode fazer."
+        },
+        {
+          "type": "combo",
+          "topics": "ACID",
+          "questions": "No SSO, o [COMBO] confirma a identidade do usuário e a repassa a aplicativos como Power Apps e SharePoint.",
+          "options": [
+            "Microsoft Entra ID",
+            "SharePoint",
+            "Microsoft Teams",
+            "Power Automate"
+          ],
+          "correct": "Microsoft Entra ID",
+          "tip": "O usuário entra uma vez, o Entra ID confirma quem ele é e os aplicativos recebem essa identidade."
+        },
+        {
+          "type": "multi",
+          "topics": "ACID",
+          "questions": "[NAME], quais são benefícios do single sign-on (SSO) para uma organização?",
+          "answers": [
+            "Menos senhas para os usuários memorizarem",
+            "Um ponto único para bloquear o acesso de uma conta",
+            "Dispensa o uso de MFA",
+            "A mesma identidade é reaproveitada por vários aplicativos"
+          ],
+          "correct": [
+            "Menos senhas para os usuários memorizarem",
+            "Um ponto único para bloquear o acesso de uma conta",
+            "A mesma identidade é reaproveitada por vários aplicativos"
+          ],
+          "tip": "SSO não dispensa MFA. Pelo contrário: como a conta vira chave mestra, o MFA fica ainda mais necessário."
+        },
+        {
+          "type": "drag",
+          "topics": "ACID",
+          "questions": "Relacione cada camada de controle de acesso de um app ao que ela faz:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Identidade no Entra ID com MFA",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Compartilhamento do app",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Conferência do perfil nas telas",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Permissão nas listas do SharePoint",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Confirma quem é o usuário antes de tudo"
+            },
+            {
+              "id": "z2",
+              "label": "Define quem consegue abrir o aplicativo"
+            },
+            {
+              "id": "z3",
+              "label": "Organiza o uso e registra tentativas negadas"
+            },
+            {
+              "id": "z4",
+              "label": "Protege o dado mesmo fora do app"
+            }
+          ],
+          "correct": "drag",
+          "tip": "As telas protegem a interface; as permissões das listas protegem o dado, que continua acessível fora do app.",
+          "trans": "AGEN"
+        },
+        {
+          "type": "multiple",
+          "topics": "AGEN",
+          "questions": "[NAME], qual destes métodos de MFA é considerado resistente a phishing?",
+          "answers": [
+            "Chave de acesso (passkey) ou chave FIDO2",
+            "Código temporário (TOTP) em aplicativo",
+            "SMS",
+            "Ligação telefônica"
+          ],
+          "correct": "Chave de acesso (passkey) ou chave FIDO2",
+          "tip": "Passkeys, chaves FIDO2 e Windows Hello estão no topo da escala de força porque resistem a phishing."
+        },
+        {
+          "type": "boolean",
+          "topics": "AGEN",
+          "questions": "[NAME], SMS e ligação são considerados os segundos fatores mais fracos porque dependem da linha telefônica.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "A linha telefônica pode ser interceptada ou clonada, o que enfraquece esses métodos."
+        },
+        {
+          "type": "combo",
+          "topics": "AGEN",
+          "questions": "O código temporário [COMBO] gerado em aplicativo é um MFA de força intermediária, pois pode ser digitado em um site falso.",
+          "options": [
+            "TOTP",
+            "FIDO2",
+            "SSO",
+            "RBAC"
+          ],
+          "correct": "TOTP",
+          "tip": "TOTP (Time-based One-Time Password) é melhor que SMS, mas um site falso pode capturar o código digitado."
+        },
+        {
+          "type": "multi",
+          "topics": "AGEN",
+          "questions": "[NAME], você recebeu um pedido de aprovação de MFA sem ter tentado entrar e, no histórico de logins, há um acesso que não reconhece. Quais atitudes são corretas?",
+          "answers": [
+            "Recusar a aprovação",
+            "Trocar a senha",
+            "Avisar a TI",
+            "Aprovar para ver o que acontece"
+          ],
+          "correct": [
+            "Recusar a aprovação",
+            "Trocar a senha",
+            "Avisar a TI"
+          ],
+          "tip": "Pedido de aprovação inesperado indica que alguém pode ter sua senha. Nunca aprove: recuse, troque a senha e avise a TI."
+        },
+        {
+          "type": "drag",
+          "topics": "AGEN",
+          "questions": "Relacione cada método de MFA ao seu nível de força:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Windows Hello",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Microsoft Authenticator (notificação)",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Código TOTP no aplicativo",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "SMS ou ligação",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Mais forte"
+            },
+            {
+              "id": "z2",
+              "label": "Forte"
+            },
+            {
+              "id": "z3",
+              "label": "Intermediário"
+            },
+            {
+              "id": "z4",
+              "label": "Mais fraco"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Quanto mais resistente a phishing e menos dependente da linha telefônica, mais forte é o método."
+        },
+        {
+          "type": "multiple",
+          "topics": "AGEN",
+          "questions": "[NAME], pelas diretrizes do NIST SP 800-63B-4, qual é o tamanho mínimo recomendado para uma senha quando ela é o único fator de autenticação?",
+          "answers": [
+            "15 caracteres ou mais",
+            "8 caracteres ou mais",
+            "6 caracteres ou mais",
+            "10 caracteres ou mais"
+          ],
+          "correct": "15 caracteres ou mais",
+          "tip": "O NIST pede 15+ caracteres quando a senha é o único fator; com MFA, o mínimo cai para 8+."
+        },
+        {
+          "type": "boolean",
+          "topics": "AGEN",
+          "questions": "[NAME], as diretrizes atuais do NIST exigem a troca periódica da senha a cada 90 dias, mesmo sem indício de vazamento.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "O NIST recomenda não exigir troca periódica; a senha deve ser trocada quando houver suspeita de vazamento."
+        },
+        {
+          "type": "combo",
+          "topics": "AGEN",
+          "questions": "Na página de informações de segurança da conta Microsoft (aka.ms/mysecurityinfo), o recomendado é manter pelo menos [COMBO] métodos de verificação cadastrados.",
+          "options": [
+            "dois",
+            "um",
+            "cinco",
+            "zero"
+          ],
+          "correct": "dois",
+          "tip": "Ter ao menos dois métodos evita ficar sem acesso caso um deles falhe, como a perda do celular."
+        },
+        {
+          "type": "multi",
+          "topics": "AGEN",
+          "questions": "[NAME], quais recomendações de senha estão alinhadas ao NIST SP 800-63B-4?",
+          "answers": [
+            "Usar uma frase longa e única",
+            "Bloquear senhas comuns por meio de uma lista",
+            "Trocar a senha quando houver vazamento",
+            "Exigir obrigatoriamente a mistura de letras, números e símbolos"
+          ],
+          "correct": [
+            "Usar uma frase longa e única",
+            "Bloquear senhas comuns por meio de uma lista",
+            "Trocar a senha quando houver vazamento"
+          ],
+          "tip": "O NIST recomenda não exigir mistura de tipos de caractere. A exigência de 3 de 4 tipos é regra do Entra ID, não do NIST."
+        },
+        {
+          "type": "drag",
+          "topics": "AGEN",
+          "questions": "Relacione cada tema da política de senhas ao padrão do Entra ID para contas só na nuvem:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Tamanho",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Composição",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Troca periódica",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Senhas comuns",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "8 a 256 caracteres"
+            },
+            {
+              "id": "z2",
+              "label": "3 de 4 tipos de caractere"
+            },
+            {
+              "id": "z3",
+              "label": "Por padrão, não expira"
+            },
+            {
+              "id": "z4",
+              "label": "Proteção contra senhas banidas"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Organizações criadas antes de 2021 podem ainda ter expiração de 90 dias configurada.",
+          "trans": "PROT"
+        },
+        {
+          "type": "multiple",
+          "topics": "PROT",
+          "questions": "[NAME], em um app de tela do Power Apps, qual função retorna o nome, o e-mail e a foto do usuário conectado sem que ele digite senha?",
+          "answers": [
+            "User()",
+            "Self()",
+            "Param()",
+            "Profile()"
+          ],
+          "correct": "User()",
+          "tip": "Graças ao SSO, User().FullName, User().Email e User().Image trazem os dados da conta já autenticada."
+        },
+        {
+          "type": "boolean",
+          "topics": "PROT",
+          "questions": "[NAME], esconder um botão na tela inicial é suficiente para impedir que um perfil sem permissão acesse a tela de destino.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "Esconder o botão não é segurança. A própria tela de destino precisa conferir o perfil."
+        },
+        {
+          "type": "combo",
+          "topics": "PROT",
+          "questions": "Para que uma tela confira o perfil do usuário toda vez que for exibida, a fórmula de verificação é colocada na propriedade [COMBO].",
+          "options": [
+            "OnVisible",
+            "OnSelect",
+            "OnStart",
+            "Default"
+          ],
+          "correct": "OnVisible",
+          "tip": "OnVisible executa sempre que a tela aparece, não importa por qual caminho o usuário chegou até ela."
+        },
+        {
+          "type": "multi",
+          "topics": "PROT",
+          "questions": "[NAME], quais ações fazem parte de um bloqueio bem feito em uma tela protegida de um app?",
+          "answers": [
+            "Conferir o perfil quando a tela é exibida",
+            "Exibir um aviso de acesso negado cobrindo o conteúdo",
+            "Registrar a tentativa negada em um log com o e-mail do usuário",
+            "Apenas ocultar o botão de navegação na tela inicial"
+          ],
+          "correct": [
+            "Conferir o perfil quando a tela é exibida",
+            "Exibir um aviso de acesso negado cobrindo o conteúdo",
+            "Registrar a tentativa negada em um log com o e-mail do usuário"
+          ],
+          "tip": "A tela confere, bloqueia e gera evidência. Só ocultar o botão deixa a tela vulnerável."
+        },
+        {
+          "type": "drag",
+          "topics": "PROT",
+          "questions": "Relacione cada elemento de uma atribuição no RBAC (controle de acesso por papéis):",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Quem",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "O quê",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Onde",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Atribuição",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Usuário, grupo ou serviço"
+            },
+            {
+              "id": "z2",
+              "label": "Definição do papel"
+            },
+            {
+              "id": "z3",
+              "label": "Escopo"
+            },
+            {
+              "id": "z4",
+              "label": "As três juntas"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Uma atribuição de papel combina a entidade de segurança, a definição do papel e o escopo."
+        },
+        {
+          "type": "multiple",
+          "topics": "PROT",
+          "questions": "[NAME], em um rótulo de bloqueio, a fórmula Visible: !Coalesce(varGestor; false) faz o aviso aparecer quando a variável está em branco. Qual princípio isso aplica?",
+          "answers": [
+            "Negar por padrão",
+            "Permitir por padrão",
+            "Autenticação multifator",
+            "Single sign-on"
+          ],
+          "correct": "Negar por padrão",
+          "tip": "Se a variável estiver vazia, o Coalesce a transforma em false e a tela fica bloqueada: na dúvida, nega."
+        },
+        {
+          "type": "boolean",
+          "topics": "PROT",
+          "questions": "[NAME], no Power Apps, User().Email devolve o UPN, ou seja, o nome de entrada da conta.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "O UPN (User Principal Name) costuma ter o formato de e-mail, mas é o nome de login da conta."
+        },
+        {
+          "type": "combo",
+          "topics": "PROT",
+          "questions": "Em um app com Power Fx configurado em português, as fórmulas usam [COMBO] para separar argumentos, em vez da vírgula.",
+          "options": [
+            "ponto e vírgula",
+            "dois-pontos",
+            "barra",
+            "ponto"
+          ],
+          "correct": "ponto e vírgula",
+          "tip": "Em português, a vírgula é separador decimal; por isso os argumentos usam ; e o encadeamento de ações usa ;;."
+        },
+        {
+          "type": "multi",
+          "topics": "PROT",
+          "questions": "[NAME], quais limitações continuam existindo quando o bloqueio é feito apenas nas telas do app?",
+          "answers": [
+            "Os dados da lista continuam acessíveis pelo navegador para quem tem permissão",
+            "Quem pode editar a lista de log pode alterar ou apagar registros",
+            "O usuário deixa de conseguir se autenticar",
+            "Botões de navegação podem continuar ativos, exigindo conferência na tela de destino"
+          ],
+          "correct": [
+            "Os dados da lista continuam acessíveis pelo navegador para quem tem permissão",
+            "Quem pode editar a lista de log pode alterar ou apagar registros",
+            "Botões de navegação podem continuar ativos, exigindo conferência na tela de destino"
+          ],
+          "tip": "O bloqueio de tela protege só a interface. Quem protege o dado é a permissão mínima nas listas."
+        },
+        {
+          "type": "drag",
+          "topics": "PROT",
+          "questions": "Relacione cada problema comum ao testar o bloqueio com a sua solução:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Aviso aparece até para o Admin",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Fórmula fica vermelha ao usar vírgula",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Botões aparecem por cima do aviso",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Nada é gravado no log",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Iniciar o Play pela tela de login"
+            },
+            {
+              "id": "z2",
+              "label": "Trocar por ; e ;;"
+            },
+            {
+              "id": "z3",
+              "label": "Trazer o rótulo de bloqueio para a frente"
+            },
+            {
+              "id": "z4",
+              "label": "Conferir o nome da lista em Dados"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Começar pela tela de login garante que as variáveis de perfil sejam definidas antes das telas protegidas.",
+          "trans": "NORM"
+        },
+        {
+          "type": "multiple",
+          "topics": "NORM",
+          "questions": "[NAME], qual nível de permissão do SharePoint é o mínimo adequado para quem apenas consulta os itens de uma lista?",
+          "answers": [
+            "Ler",
+            "Contribuir",
+            "Editar",
+            "Controle Total"
+          ],
+          "correct": "Ler",
+          "tip": "Pelo menor privilégio, quem só consulta não precisa criar, editar nem excluir itens."
+        },
+        {
+          "type": "boolean",
+          "topics": "NORM",
+          "questions": "[NAME], compartilhar um app do Power Apps com um usuário libera automaticamente o acesso aos dados das listas que ele usa.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "Compartilhar o app não libera os dados: a permissão das listas do SharePoint é configurada à parte."
+        },
+        {
+          "type": "combo",
+          "topics": "NORM",
+          "questions": "No SharePoint, o nível [COMBO] permite ver, criar, editar e excluir itens e é o mínimo indicado para quem lança dados.",
+          "options": [
+            "Contribuir",
+            "Ler",
+            "Estruturar",
+            "Controle Total"
+          ],
+          "correct": "Contribuir",
+          "tip": "Editar também mexe nos itens, mas permite gerir listas. Para quem só lança dados, Contribuir basta."
+        },
+        {
+          "type": "multi",
+          "topics": "NORM",
+          "questions": "[NAME], uma lista que herda as permissões do site, onde o grupo Membros tem nível Editar, apresenta quais riscos?",
+          "answers": [
+            "Quem edita a lista de perfis pode se promover a administrador",
+            "Usuários podem alterar ou apagar registros do log de acessos",
+            "Os dados passam a ser criptografados automaticamente",
+            "A mesma permissão ampla vale para todas as listas que herdam do site"
+          ],
+          "correct": [
+            "Quem edita a lista de perfis pode se promover a administrador",
+            "Usuários podem alterar ou apagar registros do log de acessos",
+            "A mesma permissão ampla vale para todas as listas que herdam do site"
+          ],
+          "tip": "Herança ampla é prática, mas viola o menor privilégio. O maior risco é a autopromoção na lista de perfis."
+        },
+        {
+          "type": "drag",
+          "topics": "NORM",
+          "questions": "Relacione cada sistema de papéis ao que ele controla:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Papéis do Microsoft Entra",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Papéis do Azure (Azure RBAC)",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Níveis do SharePoint",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Perfil dentro do app",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Usuários, grupos e aplicativos"
+            },
+            {
+              "id": "z2",
+              "label": "Máquinas virtuais, armazenamento e outros recursos"
+            },
+            {
+              "id": "z3",
+              "label": "Sites, listas e itens"
+            },
+            {
+              "id": "z4",
+              "label": "Telas e botões do aplicativo"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Cada sistema tem seus próprios papéis; um não concede permissão automática no outro."
+        },
+        {
+          "type": "multiple",
+          "topics": "NORM",
+          "questions": "[NAME], um usuário tem perfil Admin dentro de um app do Power Apps. O que isso garante a ele no Entra ID e no Azure?",
+          "answers": [
+            "Nenhum papel administrativo no Entra ID ou no Azure",
+            "O papel de Administrador Global do Entra ID",
+            "O papel de Colaborador de Máquina Virtual no Azure",
+            "Controle Total em todo o SharePoint"
+          ],
+          "correct": "Nenhum papel administrativo no Entra ID ou no Azure",
+          "tip": "Ser Admin do app controla só telas e botões. Papéis do Entra, do Azure e do SharePoint são atribuídos separadamente."
+        },
+        {
+          "type": "boolean",
+          "topics": "NORM",
+          "questions": "[NAME], quem possui a permissão Cancelar Saída consegue ler e editar todos os itens, mesmo em uma lista configurada para que cada pessoa veja só os próprios itens.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "Cancelar Saída sobrepõe a restrição \"só os próprios itens\". Por isso deve ficar restrita aos responsáveis."
+        },
+        {
+          "type": "combo",
+          "topics": "NORM",
+          "questions": "Para uma lista de log de acessos, o ideal é um nível de permissão [COMBO], para que ninguém apague a própria evidência.",
+          "options": [
+            "sem a permissão de excluir",
+            "com Controle Total",
+            "Editar herdado do site",
+            "Estruturar para todos"
+          ],
+          "correct": "sem a permissão de excluir",
+          "tip": "O log é evidência. Se o usuário puder excluir itens, ele consegue apagar o registro das próprias tentativas negadas."
+        },
+        {
+          "type": "multi",
+          "topics": "NORM",
+          "questions": "[NAME], quais boas práticas devem ser seguidas ao atribuir papéis e permissões?",
+          "answers": [
+            "Atribuir por grupo, para que quem sai do grupo perca o acesso",
+            "Usar o menor escopo possível, como um aplicativo ou uma lista",
+            "Testar a permissão mínima com uma conta comum antes de aplicar",
+            "Atribuir administrador geral para agilizar tarefas pequenas"
+          ],
+          "correct": [
+            "Atribuir por grupo, para que quem sai do grupo perca o acesso",
+            "Usar o menor escopo possível, como um aplicativo ou uma lista",
+            "Testar a permissão mínima com uma conta comum antes de aplicar"
+          ],
+          "tip": "Restringir permissões sem testar pode quebrar telas do app. Por isso, teste com uma conta comum antes de aplicar."
+        },
+        {
+          "type": "drag",
+          "topics": "NORM",
+          "questions": "Relacione cada necessidade ao nível mínimo de permissão no SharePoint:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Quem só consulta",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Quem lança dados",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Quem monta listas",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Responsáveis pelo site",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Ler"
+            },
+            {
+              "id": "z2",
+              "label": "Contribuir"
+            },
+            {
+              "id": "z3",
+              "label": "Editar"
+            },
+            {
+              "id": "z4",
+              "label": "Estruturar / Controle Total"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Escolher o nível pela necessidade real é o menor privilégio aplicado às listas."
+        }
+      ]
     }
   ]
 }
