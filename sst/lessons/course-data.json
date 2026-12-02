@@ -70560,6 +70560,862 @@
           "tip": "Escolher o nível pela necessidade real é o menor privilégio aplicado às listas."
         }
       ]
+    },
+    {
+      "slug": "aula-161",
+      "lesson_info": {
+        "id": "Aula-161",
+        "title": "AULA 161 - PROTEÇÃO DE DADOS: CRIPTOGRAFIA, TLS, HASH E NSG",
+        "topics": [
+          {
+            "id": "ACID",
+            "name": "CRIPTOGRAFIA EM REPOUSO E EM TRÂNSITO",
+            "desc": "Dado guardado e dado em viagem, criptografia simétrica e assimétrica.",
+            "color": "#e74c3c",
+            "img_url": "https://source.unsplash.com/1600x900/?encryption"
+          },
+          {
+            "id": "AGEN",
+            "name": "HTTPS, TLS E CERTIFICADOS",
+            "desc": "Etapas do TLS, campos do certificado e inspeção da conexão no DevTools.",
+            "color": "#f39c12",
+            "img_url": "https://source.unsplash.com/1600x900/?https,padlock"
+          },
+          {
+            "id": "PROT",
+            "name": "HASH E GESTÃO DE CHAVES",
+            "desc": "Integridade com SHA-256, ciclo de vida das chaves e Azure Key Vault.",
+            "color": "#3498db",
+            "img_url": "https://source.unsplash.com/1600x900/?fingerprint,security"
+          },
+          {
+            "id": "NORM",
+            "name": "SEGMENTAÇÃO DE REDE, NSG E VPN",
+            "desc": "Filtragem de tráfego com NSG e NACL, prioridades de regras e túneis VPN.",
+            "color": "#2ecc71",
+            "img_url": "https://source.unsplash.com/1600x900/?network,server"
+          }
+        ],
+        "sokoban": [
+          "H",
+          "A",
+          "S",
+          "H"
+        ]
+      },
+      "questions": [
+        {
+          "type": "multiple",
+          "topics": "ACID",
+          "questions": "[NAME], um servidor foi descartado com o disco ainda contendo dados de clientes. Qual proteção impede que quem recolheu o equipamento leia esses dados?",
+          "answers": [
+            "Criptografia em repouso",
+            "Criptografia em trânsito (HTTPS)",
+            "VPN ponto a site",
+            "Regra de NSG na sub-rede"
+          ],
+          "correct": "Criptografia em repouso",
+          "tip": "A criptografia em repouso protege o dado guardado em disco, banco ou biblioteca contra roubo ou descarte do equipamento."
+        },
+        {
+          "type": "boolean",
+          "topics": "ACID",
+          "questions": "[NAME], se um dado está criptografado em repouso, um usuário com permissão de leitura na lista onde ele está guardado não conseguirá lê-lo.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "Criptografia não substitui permissão: quem tem acesso autorizado à lista lê o dado normalmente, pois o serviço o decifra para ele."
+        },
+        {
+          "type": "combo",
+          "topics": "ACID",
+          "questions": "Quando um aplicativo envia um pedido pela rede, o dado está em [COMBO], e a proteção típica contra escuta e alteração no caminho é o HTTPS.",
+          "options": [
+            "trânsito",
+            "repouso",
+            "quarentena",
+            "backup"
+          ],
+          "correct": "trânsito",
+          "tip": "Dado em trânsito é o dado viajando pela rede; o HTTPS o protege contra escuta e alteração no caminho."
+        },
+        {
+          "type": "multi",
+          "topics": "ACID",
+          "questions": "[NAME], quais características pertencem à criptografia simétrica?",
+          "answers": [
+            "Usa a mesma chave nos dois lados",
+            "É rápida e adequada para grandes volumes de dados",
+            "Usa um par de chaves pública e privada",
+            "Tem como principal desafio entregar a chave com segurança"
+          ],
+          "correct": [
+            "Usa a mesma chave nos dois lados",
+            "É rápida e adequada para grandes volumes de dados",
+            "Tem como principal desafio entregar a chave com segurança"
+          ],
+          "tip": "A simétrica (ex.: AES) usa uma única chave e é rápida; o par de chaves pública e privada é característica da assimétrica."
+        },
+        {
+          "type": "drag",
+          "topics": "ACID",
+          "questions": "Relacione cada local do dado no Microsoft 365 à proteção em repouso aplicada:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Itens de lista do SharePoint",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Arquivo no OneDrive",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Anexo de e-mail",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Chaves gerenciadas pelo cliente",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Banco de conteúdo com TDE e discos com BitLocker"
+            },
+            {
+              "id": "z2",
+              "label": "Chave por arquivo (AES 256 bits) e BitLocker"
+            },
+            {
+              "id": "z3",
+              "label": "Criptografia em repouso da caixa de correio"
+            },
+            {
+              "id": "z4",
+              "label": "Customer Key (contratação opcional)"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Cada serviço do Microsoft 365 aplica sua própria camada de criptografia em repouso; o Customer Key é opcional e contratado à parte."
+        },
+        {
+          "type": "multiple",
+          "topics": "ACID",
+          "questions": "[NAME], um sistema precisa cifrar um grande volume de dados e, antes disso, combinar uma chave com segurança entre dois lados que nunca se comunicaram. Qual combinação é a mais adequada?",
+          "answers": [
+            "Assimétrica para combinar a chave e simétrica para cifrar os dados",
+            "Simétrica para tudo, enviando a chave por e-mail",
+            "Assimétrica para cifrar todo o volume de dados",
+            "Hash para cifrar e assimétrica para decifrar"
+          ],
+          "correct": "Assimétrica para combinar a chave e simétrica para cifrar os dados",
+          "tip": "A assimétrica é mais lenta e serve para assinar e combinar chaves; a simétrica, mais rápida, cifra o conteúdo. O HTTPS usa exatamente essa combinação."
+        },
+        {
+          "type": "boolean",
+          "topics": "ACID",
+          "questions": "[NAME], na criptografia assimétrica, o principal risco a ser controlado é a proteção da chave privada.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "A chave pública pode ser distribuída livremente; se a chave privada vazar, quem a tiver pode assinar e decifrar em nome do dono."
+        },
+        {
+          "type": "combo",
+          "topics": "ACID",
+          "questions": "Algoritmos como RSA e curvas elípticas (por exemplo, P-384) pertencem à criptografia [COMBO], usada principalmente para assinar e combinar chaves.",
+          "options": [
+            "assimétrica",
+            "simétrica",
+            "de hash",
+            "de compressão"
+          ],
+          "correct": "assimétrica",
+          "tip": "RSA e curvas elípticas usam um par de chaves; o AES, por outro lado, é um algoritmo simétrico."
+        },
+        {
+          "type": "multi",
+          "topics": "ACID",
+          "questions": "[NAME], quais afirmações sobre criptografia em repouso e em trânsito estão corretas?",
+          "answers": [
+            "Em repouso protege contra roubo ou descarte do equipamento",
+            "Em trânsito protege contra escuta e alteração no caminho",
+            "Criptografar em repouso dispensa o controle de permissões",
+            "O HTTPS é um exemplo de proteção em trânsito"
+          ],
+          "correct": [
+            "Em repouso protege contra roubo ou descarte do equipamento",
+            "Em trânsito protege contra escuta e alteração no caminho",
+            "O HTTPS é um exemplo de proteção em trânsito"
+          ],
+          "tip": "As duas proteções se complementam, mas nenhuma delas substitui o controle de permissões."
+        },
+        {
+          "type": "drag",
+          "topics": "ACID",
+          "questions": "Relacione cada conceito à sua característica:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Criptografia simétrica",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Criptografia assimétrica",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Dado em repouso",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Dado em trânsito",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Uma única chave compartilhada"
+            },
+            {
+              "id": "z2",
+              "label": "Par de chaves pública e privada"
+            },
+            {
+              "id": "z3",
+              "label": "Guardado em disco, banco ou biblioteca"
+            },
+            {
+              "id": "z4",
+              "label": "Viajando pela rede"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Dois eixos diferentes: o tipo de chave (simétrica ou assimétrica) e o momento do dado (repouso ou trânsito).",
+          "trans": "AGEN"
+        },
+        {
+          "type": "multiple",
+          "topics": "AGEN",
+          "questions": "[NAME], ao inspecionar um certificado no navegador, em qual campo aparecem todos os nomes de domínio cobertos por ele?",
+          "answers": [
+            "SAN",
+            "Issuer",
+            "Subject",
+            "Valid until"
+          ],
+          "correct": "SAN",
+          "tip": "O SAN (Subject Alternative Name) lista todos os nomes cobertos; o Subject indica para quem o certificado foi emitido."
+        },
+        {
+          "type": "boolean",
+          "topics": "AGEN",
+          "questions": "[NAME], um site com certificado digital válido está, por consequência, livre de falhas de segurança.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "Um certificado válido prova com quem você está falando, mas não prova que o site está livre de falhas."
+        },
+        {
+          "type": "combo",
+          "topics": "AGEN",
+          "questions": "Um certificado emitido para *.sharepoint.com é chamado de certificado [COMBO], pois cobre vários subdomínios com um só certificado.",
+          "options": [
+            "curinga",
+            "autoassinado",
+            "revogado",
+            "raiz"
+          ],
+          "correct": "curinga",
+          "tip": "O asterisco funciona como curinga (wildcard) e cobre vários subdomínios do mesmo domínio."
+        },
+        {
+          "type": "multi",
+          "topics": "AGEN",
+          "questions": "[NAME], quais ingredientes de uma conexão TLS podem ser vistos no painel Security do DevTools do Chrome?",
+          "answers": [
+            "Key exchange (acordo de chaves)",
+            "Server signature (identidade do servidor)",
+            "Cipher (cifra dos dados)",
+            "Senha do usuário logado"
+          ],
+          "correct": [
+            "Key exchange (acordo de chaves)",
+            "Server signature (identidade do servidor)",
+            "Cipher (cifra dos dados)"
+          ],
+          "tip": "O painel mostra o acordo de chaves, a assinatura do servidor e a cifra usada nos dados; nunca exibe a senha do usuário."
+        },
+        {
+          "type": "drag",
+          "topics": "AGEN",
+          "questions": "Relacione cada etapa do TLS ao que acontece nela:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "1. Olá",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "2. Identidade",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "3. Acordo",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "4. Dados",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Negociar versões e cifras"
+            },
+            {
+              "id": "z2",
+              "label": "Apresentar certificado e assinatura"
+            },
+            {
+              "id": "z3",
+              "label": "Combinar a chave de sessão"
+            },
+            {
+              "id": "z4",
+              "label": "Cifrar com criptografia simétrica"
+            }
+          ],
+          "correct": "drag",
+          "tip": "O TLS une as duas famílias: a assimétrica prova a identidade e combina a chave; a simétrica cifra os dados."
+        },
+        {
+          "type": "multiple",
+          "topics": "AGEN",
+          "questions": "[NAME], um serviço configurado para aceitar no mínimo TLS 1.2 recusaria uma conexão feita com qual versão?",
+          "answers": [
+            "TLS 1.1",
+            "TLS 1.2",
+            "TLS 1.3",
+            "Nenhuma, todas seriam aceitas"
+          ],
+          "correct": "TLS 1.1",
+          "tip": "Com mínimo TLS 1.2, versões antigas como TLS 1.0 e 1.1 são recusadas. O Microsoft 365 segue essa regra, e o TLS 1.3 é a versão atual."
+        },
+        {
+          "type": "boolean",
+          "topics": "AGEN",
+          "questions": "[NAME], a troca de chaves X25519MLKEM768 é híbrida: combina um mecanismo clássico com um mecanismo pós-quântico.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "Esse acordo híbrido, descrito na RFC 10024, protege a conexão mesmo contra futuros ataques com computação quântica."
+        },
+        {
+          "type": "combo",
+          "topics": "AGEN",
+          "questions": "No DevTools do Chrome, depois de abrir o painel Security, é preciso pressionar [COMBO] para recarregar a página e preencher a lista de origens.",
+          "options": [
+            "F5",
+            "F12",
+            "Ctrl + S",
+            "Esc"
+          ],
+          "correct": "F5",
+          "tip": "O painel só lista as origens das conexões feitas depois de aberto; recarregar com F5 faz as conexões aparecerem."
+        },
+        {
+          "type": "multi",
+          "topics": "AGEN",
+          "questions": "[NAME], quais cuidados são corretos ao analisar conexões com o DevTools?",
+          "answers": [
+            "Não copiar nem fotografar os Headers das requisições, pois contêm tokens de sessão",
+            "Cobrir nomes, e-mails e fotos nos prints",
+            "Compartilhar os Headers com colegas para comparar resultados",
+            "Lembrar que o painel mostra apenas o trecho entre o navegador e o servidor"
+          ],
+          "correct": [
+            "Não copiar nem fotografar os Headers das requisições, pois contêm tokens de sessão",
+            "Cobrir nomes, e-mails e fotos nos prints",
+            "Lembrar que o painel mostra apenas o trecho entre o navegador e o servidor"
+          ],
+          "tip": "Tokens nos Headers dão acesso à sua sessão. Trechos internos da nuvem não aparecem no DevTools e precisam ser confirmados na documentação do fornecedor."
+        },
+        {
+          "type": "drag",
+          "topics": "AGEN",
+          "questions": "Relacione cada campo do certificado ao seu significado:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Subject",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "SAN",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Issuer",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Valid from / Valid until",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Para quem o certificado foi emitido"
+            },
+            {
+              "id": "z2",
+              "label": "Todos os nomes cobertos por ele"
+            },
+            {
+              "id": "z3",
+              "label": "Autoridade certificadora que o assinou"
+            },
+            {
+              "id": "z4",
+              "label": "Período de validade (em GMT)"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Esses quatro campos mostram de quem é o certificado, quem o garante e até quando ele vale.",
+          "trans": "PROT"
+        },
+        {
+          "type": "multiple",
+          "topics": "PROT",
+          "questions": "[NAME], um PDF foi copiado e a cópia recebeu outro nome, sem nenhuma alteração no conteúdo. O que acontece ao comparar o hash SHA-256 dos dois arquivos?",
+          "answers": [
+            "Os hashes são iguais",
+            "Os hashes são diferentes, porque o nome mudou",
+            "Os hashes diferem apenas nos últimos caracteres",
+            "Não é possível calcular o hash de uma cópia"
+          ],
+          "correct": "Os hashes são iguais",
+          "tip": "O hash é calculado sobre o conteúdo do arquivo, e não sobre o nome: mesmo conteúdo gera sempre o mesmo hash."
+        },
+        {
+          "type": "boolean",
+          "topics": "PROT",
+          "questions": "[NAME], calcular o hash SHA-256 de um arquivo garante o seu sigilo, impedindo que terceiros leiam o conteúdo.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "O hash garante integridade, e não sigilo: ele mostra se o arquivo mudou, mas o arquivo continua legível."
+        },
+        {
+          "type": "combo",
+          "topics": "PROT",
+          "questions": "Um hash SHA-256 tem 256 bits, normalmente escritos em [COMBO] caracteres hexadecimais.",
+          "options": [
+            "64",
+            "32",
+            "128",
+            "256"
+          ],
+          "correct": "64",
+          "tip": "Cada caractere hexadecimal representa 4 bits: 256 ÷ 4 = 64 caracteres, seja qual for o tamanho do arquivo."
+        },
+        {
+          "type": "multi",
+          "topics": "PROT",
+          "questions": "[NAME], quais são propriedades de uma função de hash como o SHA-256?",
+          "answers": [
+            "A saída tem tamanho fixo",
+            "O mesmo arquivo gera sempre o mesmo hash",
+            "Alterar um único byte muda o hash quase por completo",
+            "Permite reconstruir o arquivo a partir do hash"
+          ],
+          "correct": [
+            "A saída tem tamanho fixo",
+            "O mesmo arquivo gera sempre o mesmo hash",
+            "Alterar um único byte muda o hash quase por completo"
+          ],
+          "tip": "O hash é uma função sem volta: não dá para reconstruir o arquivo a partir dele."
+        },
+        {
+          "type": "drag",
+          "topics": "PROT",
+          "questions": "Relacione cada etapa da gestão de chaves à ação correspondente:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Criar",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Controlar",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Trocar",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Revogar",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Gerar uma chave forte e única"
+            },
+            {
+              "id": "z2",
+              "label": "Definir quem pode usar a chave"
+            },
+            {
+              "id": "z3",
+              "label": "Substituir a chave periodicamente"
+            },
+            {
+              "id": "z4",
+              "label": "Invalidar a chave se ela vazar"
+            }
+          ],
+          "correct": "drag",
+          "tip": "O ciclo completo é criar, guardar no cofre, controlar o uso, trocar periodicamente e revogar em caso de vazamento."
+        },
+        {
+          "type": "multiple",
+          "topics": "PROT",
+          "questions": "[NAME], onde deve ser guardado o hash de referência de um arquivo importante para que a verificação de integridade tenha valor?",
+          "answers": [
+            "Em um local separado do arquivo, que um atacante não consiga alterar",
+            "Na mesma pasta do arquivo, para facilitar a conferência",
+            "Dentro do próprio arquivo, nos metadados",
+            "Em lugar nenhum: basta recalcular quando precisar"
+          ],
+          "correct": "Em um local separado do arquivo, que um atacante não consiga alterar",
+          "tip": "Se o hash de referência ficar junto do arquivo, quem alterar o arquivo pode trocar o hash também, e a comparação perde o valor."
+        },
+        {
+          "type": "boolean",
+          "topics": "PROT",
+          "questions": "[NAME], em um PDF de 46.445 bytes, alterar um único byte mantém o tamanho do arquivo, mas gera um hash SHA-256 completamente diferente.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "Esse é o efeito da sensibilidade do hash: em um teste desse tipo, 62 dos 64 caracteres mudaram, mesmo com o tamanho igual."
+        },
+        {
+          "type": "combo",
+          "topics": "PROT",
+          "questions": "No Windows, o cmdlet do PowerShell usado para calcular o hash de um arquivo é o [COMBO].",
+          "options": [
+            "Get-FileHash",
+            "Get-Content",
+            "Set-FileHash",
+            "Get-ChildItem"
+          ],
+          "correct": "Get-FileHash",
+          "tip": "O Get-FileHash usa SHA-256 por padrão e devolve o hash do arquivo informado."
+        },
+        {
+          "type": "multi",
+          "topics": "PROT",
+          "questions": "[NAME], quais tipos de objeto o Azure Key Vault pode armazenar e gerenciar?",
+          "answers": [
+            "Chaves para cifrar e assinar",
+            "Segredos, como senhas e cadeias de conexão",
+            "Certificados, incluindo emissão e renovação",
+            "Regras de filtragem de tráfego de rede"
+          ],
+          "correct": [
+            "Chaves para cifrar e assinar",
+            "Segredos, como senhas e cadeias de conexão",
+            "Certificados, incluindo emissão e renovação"
+          ],
+          "tip": "O Key Vault é um cofre para chaves, segredos e certificados. A filtragem de tráfego é feita por controles de rede, como o NSG."
+        },
+        {
+          "type": "drag",
+          "topics": "PROT",
+          "questions": "Relacione cada propriedade do hash ao seu significado:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "Tamanho fixo",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Repetível",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Sensível",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Sem volta",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Sempre 64 caracteres no SHA-256"
+            },
+            {
+              "id": "z2",
+              "label": "Mesmo arquivo, mesmo hash"
+            },
+            {
+              "id": "z3",
+              "label": "Mudou 1 byte, o hash muda todo"
+            },
+            {
+              "id": "z4",
+              "label": "Não reconstrói o arquivo original"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Essas quatro propriedades fazem do hash uma impressão digital do arquivo, útil para comprovar integridade.",
+          "trans": "NORM"
+        },
+        {
+          "type": "multiple",
+          "topics": "NORM",
+          "questions": "[NAME], um NSG tem duas regras de entrada para a mesma porta: prioridade 200 negando e prioridade 300 permitindo. O que acontece com o tráfego?",
+          "answers": [
+            "É negado, pois a regra de menor número é avaliada primeiro e a avaliação para nela",
+            "É permitido, pois uma regra de permitir sempre prevalece",
+            "É permitido, pois o maior número tem precedência",
+            "É decidido pela regra padrão DenyAllInbound"
+          ],
+          "correct": "É negado, pois a regra de menor número é avaliada primeiro e a avaliação para nela",
+          "tip": "No NSG, as regras são avaliadas do menor número para o maior: na primeira que combinar, a avaliação para."
+        },
+        {
+          "type": "boolean",
+          "topics": "NORM",
+          "questions": "[NAME], o NSG do Azure guarda estado: se uma conexão de entrada é permitida, a resposta volta sem precisar de uma regra de saída específica.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Verdadeiro",
+          "tip": "Por guardar estado, o NSG libera automaticamente a resposta de uma conexão já permitida."
+        },
+        {
+          "type": "combo",
+          "topics": "NORM",
+          "questions": "Na AWS, a Network ACL é [COMBO], por isso a ida e a volta do tráfego precisam de regras próprias.",
+          "options": [
+            "sem estado (stateless)",
+            "com estado (stateful)",
+            "aplicada por instância",
+            "baseada em certificado"
+          ],
+          "correct": "sem estado (stateless)",
+          "tip": "A Network ACL atua na sub-rede e não guarda estado; já o Security group da AWS e o NSG do Azure guardam."
+        },
+        {
+          "type": "multi",
+          "topics": "NORM",
+          "questions": "[NAME], quais destas são regras padrão de entrada de um NSG do Azure?",
+          "answers": [
+            "AllowVNetInBound",
+            "AllowAzureLoadBalancerInBound",
+            "DenyAllInbound",
+            "AllowInternetInBound"
+          ],
+          "correct": [
+            "AllowVNetInBound",
+            "AllowAzureLoadBalancerInBound",
+            "DenyAllInbound"
+          ],
+          "tip": "Por padrão, o NSG permite o tráfego da própria rede virtual e do balanceador de carga e nega todo o restante da entrada."
+        },
+        {
+          "type": "drag",
+          "topics": "NORM",
+          "questions": "Relacione cada prioridade de um NSG à regra ou faixa correspondente:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "65000",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "65001",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "65500",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "100 a 4096",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "AllowVNetInBound"
+            },
+            {
+              "id": "z2",
+              "label": "AllowAzureLoadBalancerInBound"
+            },
+            {
+              "id": "z3",
+              "label": "DenyAllInbound"
+            },
+            {
+              "id": "z4",
+              "label": "Faixa das regras personalizadas"
+            }
+          ],
+          "correct": "drag",
+          "tip": "As regras personalizadas usam números menores que as padrão, por isso são avaliadas antes delas."
+        },
+        {
+          "type": "multiple",
+          "topics": "NORM",
+          "questions": "[NAME], um servidor web foi invadido, mas o banco de dados, em outra sub-rede protegida por um NSG restritivo, continuou fora de alcance. Qual princípio explica esse resultado?",
+          "answers": [
+            "Segmentação de rede",
+            "Criptografia em repouso",
+            "Verificação de integridade por hash",
+            "Certificado curinga"
+          ],
+          "correct": "Segmentação de rede",
+          "tip": "Segmentar a rede limita o estrago: se uma camada for comprometida, as outras continuam isoladas."
+        },
+        {
+          "type": "boolean",
+          "topics": "NORM",
+          "questions": "[NAME], HTTPS e VPN protegem a mesma coisa: os dois protegem o caminho até uma rede inteira.",
+          "answers": [
+            "Verdadeiro",
+            "Falso"
+          ],
+          "correct": "Falso",
+          "tip": "O HTTPS protege a conversa com um serviço; a VPN protege o caminho até uma rede. O Azure VPN Gateway usa IPsec/IKE."
+        },
+        {
+          "type": "combo",
+          "topics": "NORM",
+          "questions": "Uma VPN [COMBO] conecta um único computador a uma rede privada, enquanto a VPN site a site liga redes inteiras.",
+          "options": [
+            "ponto a site",
+            "site a site",
+            "curinga",
+            "híbrida"
+          ],
+          "correct": "ponto a site",
+          "tip": "Na VPN ponto a site, um computador entra na rede privada; na site a site, a rede do escritório é ligada à rede na nuvem."
+        },
+        {
+          "type": "multi",
+          "topics": "NORM",
+          "questions": "[NAME], no desenho de NSGs para uma aplicação em camadas (web, API e banco), quais regras seguem boas práticas?",
+          "answers": [
+            "Permitir HTTPS da internet apenas para a camada web",
+            "Permitir acesso ao banco somente a partir da sub-rede da API",
+            "Liberar RDP da internet para todos os servidores",
+            "Permitir RDP aos servidores apenas a partir da faixa de endereços da VPN"
+          ],
+          "correct": [
+            "Permitir HTTPS da internet apenas para a camada web",
+            "Permitir acesso ao banco somente a partir da sub-rede da API",
+            "Permitir RDP aos servidores apenas a partir da faixa de endereços da VPN"
+          ],
+          "tip": "Cada camada só deve receber tráfego de quem realmente precisa dela. A administração remota (RDP) fica restrita à VPN, nunca aberta para a internet. Este é um exemplo genérico de desenho."
+        },
+        {
+          "type": "drag",
+          "topics": "NORM",
+          "questions": "Relacione cada controle de rede à sua característica:",
+          "items": [
+            {
+              "id": "d1",
+              "txt": "NSG (Azure)",
+              "match": "z1"
+            },
+            {
+              "id": "d2",
+              "txt": "Security group (AWS)",
+              "match": "z2"
+            },
+            {
+              "id": "d3",
+              "txt": "Network ACL (AWS)",
+              "match": "z3"
+            },
+            {
+              "id": "d4",
+              "txt": "Azure VPN Gateway",
+              "match": "z4"
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "label": "Sub-rede ou placa de rede, com estado"
+            },
+            {
+              "id": "z2",
+              "label": "Instância, com estado"
+            },
+            {
+              "id": "z3",
+              "label": "Sub-rede, sem estado"
+            },
+            {
+              "id": "z4",
+              "label": "Túnel IPsec/IKE entre redes"
+            }
+          ],
+          "correct": "drag",
+          "tip": "Filtros de tráfego e túneis VPN são camadas diferentes; segurança é feita em camadas, e nenhuma protege sozinha."
+        }
+      ]
     }
   ]
 }
